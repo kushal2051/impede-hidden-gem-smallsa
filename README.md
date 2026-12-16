@@ -43,7 +43,7 @@ jobs: the prepare script **writes** the chain and prints it; you submit it.
 1. **Dock the library** (reproduces `results/2d_stage_core`):
    `steps/01_prepare_core_run.sh 2d_stage_core data/library/2d_stage_clean.smi 25000`, then submit the printed
    `runs/2d_stage_core/jobs/01..04` in order (prep+grid, ligprep+split, dock array, report).
-   `core_docked_scores.csv` (columns SMILES, score; 75,999 ligands) is this run's best score joined to its SMILES, shipped in `data/scores/`.
+   `core_docked_scores.csv` (columns title, SMILES, Score; 75,999 ligands) is this run's best score joined to its SMILES, shipped in `data/scores/`.
 2. **Generate** (GPU): `sbatch --export=ALL,QUANTILE=0.05 steps/02_generate_denovo.slurm` (also 0.01, 0.03).
    Generation is stochastic, so expect the same size and scores, not the same molecules; `data/denovo/` holds the originals.
 3. **Dock the de novo set**: `steps/01_prepare_core_run.sh denovo_top5pct_core data/denovo/denovo_top5pct_10k.smi 5000`.
