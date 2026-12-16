@@ -15,6 +15,7 @@ Usage:
           smoothing hides.
 """
 import sys, textwrap, numpy as np, pandas as pd, matplotlib
+from _paths import scores_in
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.stats import gaussian_kde
@@ -29,8 +30,8 @@ WITH_ZMIN = "--with-zmin" in sys.argv
 lib_dir, dn_dir, out_png = argv[0], argv[1], argv[2]
 top_n = int(argv[3]) if len(argv) > 3 else None
 
-lib = pd.read_csv(f"{lib_dir}/results/scores.csv")
-dn  = pd.read_csv(f"{dn_dir}/results/scores.csv")
+lib = pd.read_csv(scores_in(lib_dir))
+dn  = pd.read_csv(scores_in(dn_dir))
 
 # Per-receptor offsets differ by ~1 kcal/mol, so `min` favours the softest grid.
 # z-score BOTH sets using the LIBRARY's per-receptor mean/sd: a shared reference

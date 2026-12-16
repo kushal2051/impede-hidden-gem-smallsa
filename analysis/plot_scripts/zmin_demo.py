@@ -1,5 +1,6 @@
 import numpy as np, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from _paths import OUT as O
 rec=["x0387","x0397","x0426","x0678_best","x1093"]
 mean=np.array([-6.0,-5.5,-6.4,-5.8,-6.1]); sd=np.array([1.2,1.0,1.3,1.1,1.2])  # illustrative set stats
 raw={"Compound A":[-8.1,-6.0,-6.9,-6.2,-7.0],"Compound B":[-6.3,-7.9,-6.5,-5.9,-6.0],"Compound C":[-5.0,-5.2,-5.9,-5.4,-5.5]}
@@ -25,4 +26,4 @@ for (r,c),cell in t.get_celld().items():
         cell.set_facecolor("#fdf1e3")
         if c==6: cell.set_text_props(weight="bold",color="#c0392b")
 ax.text(.5,.005,"Illustrative numbers only. In the plots, $\\mu_r$ and $\\sigma_r$ are computed separately for each set (de novo / 2d_stage 87k).",ha="center",fontsize=8.5,style="italic")
-plt.savefig("../zmin_definition_demo.png",dpi=200)
+plt.savefig(O+"zmin_definition_demo.png",dpi=200)

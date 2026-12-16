@@ -2,11 +2,11 @@
 Usage: python sim08_vs_query.py OUT_PNG"""
 import sys, os, numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt
-M=__import__("os").environ.get("MPRO_ROOT",".")+"/"; out=sys.argv[1]
+from _paths import S, DATA; out=sys.argv[1]
 if os.path.exists(out): sys.exit(f"refusing to overwrite {out}")
-f=pd.read_csv(M+"similarity-search/final_collected.csv",usecols=["query_id","identifier","similarity"])
-s=pd.read_csv(M+"runs/simhits_core/results/scores.csv",usecols=["title","best_score"]).rename(columns={"title":"identifier","best_score":"hit"})
-d=pd.read_csv(M+"runs/denovo_top5pct_core/results/scores.csv",usecols=["title","best_score"])
+f=pd.read_csv(DATA+"/similarity_search/run3000_collected.csv",usecols=["query_id","identifier","similarity"])
+s=pd.read_csv(S("simhits_core"),usecols=["title","best_score"]).rename(columns={"title":"identifier","best_score":"hit"})
+d=pd.read_csv(S("denovo_top5pct_core"),usecols=["title","best_score"])
 dall=d.best_score; d=d.rename(columns={"title":"query_id","best_score":"query"})
 m=f.merge(s,on="identifier").merge(d,on="query_id"); m=m[m.similarity>=.8].copy(); m["delta"]=m.hit-m["query"]
 print(m.sort_values("delta")[["query_id","identifier","similarity","query","hit","delta"]].to_string(index=False))

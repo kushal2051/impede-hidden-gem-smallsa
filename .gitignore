@@ -5,3 +5,4 @@ logs/
 *.maegz
 *.pt
 *.joblib
+figures_out/

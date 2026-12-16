@@ -1,10 +1,10 @@
 import pandas as pd, numpy as np, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-O=__import__("os").environ.get("MPRO_ROOT",".")+"/runs/"
+from _paths import S, OUT as O, DATA, scores_in
 rec=["Mpro-x0387","Mpro-x0397","Mpro-x0426","Mpro-x0678_best","Mpro-x1093"]
 box=("z-min = lowest per-receptor z-score over the\n5 conformers; each receptor's Glide SP scores\nare z-scored across all ligands in that library.\nLower = better.")
-for p,tag,nm,c,dk in [("2d_stage_sp","2d_stage","2d_stage_sp (87k)","#a9c0e3","#123f82"),("mpro_sp","denovo","De novo (mpro_sp, 10k)","#aedcbc","#0f5a2a")]:
-    d=pd.read_csv(O+p+"/results/scores.csv"); z=(d[rec]-d[rec].mean())/d[rec].std(); d["zmin"]=z.min(axis=1)
+for p,tag,nm,c,dk in [("2d_stage_core","2d_stage","2d_stage_core (library)","#a9c0e3","#123f82"),("denovo_top5pct_core","denovo","De novo (denovo_top5pct_core, 10k)","#aedcbc","#0f5a2a")]:
+    d=pd.read_csv(S(p)); z=(d[rec]-d[rec].mean())/d[rec].std(); d["zmin"]=z.min(axis=1)
     t=d.nsmallest(200,"zmin")
     fig,ax=plt.subplots(1,2,figsize=(12,4.6))
     for a,col,xl,ti in [(ax[0],"zmin","z-min (lower = better)","z-min, all compounds"),(ax[1],"best_score","raw best Glide SP score (lower = better)","Raw best score, all compounds")]:

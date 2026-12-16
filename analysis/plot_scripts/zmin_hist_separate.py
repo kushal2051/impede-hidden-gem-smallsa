@@ -1,6 +1,6 @@
 import pandas as pd, numpy as np, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-R=__import__("os").environ.get("MPRO_ROOT",".")+"/"; O=R+"runs/"
+from _paths import S, OUT as O
 rec=["Mpro-x0387","Mpro-x0397","Mpro-x0426","Mpro-x0678_best","Mpro-x1093"]
 def zmin(p):
     d=pd.read_csv(p); z=(d[rec]-d[rec].mean())/d[rec].std(); d["zmin"]=z.min(axis=1); return d
@@ -16,6 +16,6 @@ def plot(d,name,out,extra=""):
     a.text(.98,.97,box+extra,transform=a.transAxes,ha="right",va="top",fontsize=8.5,bbox=dict(boxstyle="round",fc="#f6f6f6",ec="#888"))
     plt.tight_layout(); plt.savefig(O+out,dpi=200); plt.close()
     return top
-dn=zmin(O+"mpro_sp/results/scores.csv"); plot(dn,"De novo compounds (mpro_sp)","zmin_denovo.png")
-st=zmin(O+"2d_stage_sp/results/scores.csv")
-plot(st,"2d_stage_sp (87k compounds)","zmin_2d_stage.png")
+dn=zmin(S("denovo_top5pct_core")); plot(dn,"De novo compounds (denovo_top5pct_core)","zmin_denovo.png")
+st=zmin(S("2d_stage_core"))
+plot(st,"2d_stage_core (library)","zmin_2d_stage.png")

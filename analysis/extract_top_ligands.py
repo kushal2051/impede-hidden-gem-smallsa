@@ -16,7 +16,8 @@ import pandas as pd
 
 run = os.path.abspath(sys.argv[1])
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 200
-res = os.path.join(run, "results")
+# RUN_DIR is a gdock run (RUN/results/scores.csv) or a shipped results/<run> folder (scores.csv directly inside)
+res = run if os.path.exists(os.path.join(run, "scores.csv")) else os.path.join(run, "results")
 cfg = json.load(open(os.path.join(run, "run_config.json")))
 
 sc = pd.read_csv(os.path.join(res, "scores.csv"))
@@ -27,6 +28,13 @@ top = (sc.nsmallest(N, "best_score")
 top.insert(0, "rank", range(1, len(top) + 1))
 
 lib = cfg["ligands"]
+if not os.path.exists(lib):   # run_config.json records the original machine's path: find the same file in data/
+    repo = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    hits = [os.path.join(d, os.path.basename(lib)) for d, _, fs in os.walk(os.path.join(repo, "data"))
+            if os.path.basename(lib) in fs]
+    if not hits:
+        sys.exit(f"ligand library {lib} not found, and no {os.path.basename(lib)} under data/")
+    lib = hits[0]
 smi = pd.read_csv(lib, sep=r"\s+", header=None, names=["SMILES", "title"],
                   engine="python")
 n_before = len(top)

@@ -4,13 +4,13 @@ Usage: python simhits_vs_denovo_vs_initial.py OUT_PNG [--kde] [--no-denovo]"""
 import sys, textwrap, numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-R = __import__("os").environ.get("MPRO_ROOT",".")+"/runs/"
+from _paths import S, OUT as O, DATA, scores_in
 args=[a for a in sys.argv[1:] if not a.startswith("--")]; KDE="--kde" in sys.argv; NODN="--no-denovo" in sys.argv
 out = args[0]
 if __import__("os").path.exists(out): sys.exit(f"refusing to overwrite {out}")
-lib = pd.read_csv(R + "2d_stage_sp_core/results/scores.csv").nsmallest(200, "best_score")
-dn  = pd.read_csv(R + "denovo_top5pct_core/results/scores.csv").nsmallest(200, "best_score")
-sim_all = pd.read_csv(R + "simhits_core/results/scores.csv"); sim = sim_all.nsmallest(200, "best_score")
+lib = pd.read_csv(S("2d_stage_core")).nsmallest(200, "best_score")
+dn  = pd.read_csv(S("denovo_top5pct_core")).nsmallest(200, "best_score")
+sim_all = pd.read_csv(S("simhits_core")); sim = sim_all.nsmallest(200, "best_score")
 INK, INK2, GRID = "#191919", "#666666", "#d8d8d8"
 sets = [(lib, "#257de0", None,  "Initial library top 200"),
         (dn,  "#008a17", "///", "De novo top 200 (search queries)"),
