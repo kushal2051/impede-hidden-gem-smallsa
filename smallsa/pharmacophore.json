@@ -1,0 +1,13 @@
+{
+  "_comment": "Only the pharmacophore SMARTS is required; no other filters.",
+  "require_all": [
+    {
+      "name": "pyridyl_carbonyl",
+      "smarts": "O=*~*~a1aa[aD2][nD2][aD2]1"
+    }
+  ],
+  "require_any": [],
+  "exclude": [],
+  "catalogs": [],
+  "props": {}
+}
