@@ -1,0 +1,35 @@
+task 13 of array 15; 45 (receptor,chunk) units
+--- unit 13: receptor Mpro-x0397 chunk 4 ---
+[gdock] outdir     /work/users/k/k/kkoirala/impede-project/mpro/runs/simhits_core
+[gdock] receptors  5 (ensemble): ['Mpro-x0387', 'Mpro-x0397', 'Mpro-x0426', 'Mpro-x0678_best', 'Mpro-x1093']
+[gdock] precision  SP   cores 8   top-N 200
+[gdock] ===== stage: dock =====
+[gdock] === SP Mpro-x0397 chunk 5/9 ===
+[gdock] $ /nas/longleaf/apps/schrodinger/2026-2/glide dock.in -OVERWRITE -HOST localhost:8 -NJOBS 8 -WAIT -LOCAL
+JobId: t0604-0-6b2199bb
+ExitStatus: finished
+[gdock] docking complete
+[gdock] all requested stages finished
+--- unit 28: receptor Mpro-x0678_best chunk 1 ---
+[gdock] outdir     /work/users/k/k/kkoirala/impede-project/mpro/runs/simhits_core
+[gdock] receptors  5 (ensemble): ['Mpro-x0387', 'Mpro-x0397', 'Mpro-x0426', 'Mpro-x0678_best', 'Mpro-x1093']
+[gdock] precision  SP   cores 8   top-N 200
+[gdock] ===== stage: dock =====
+[gdock] === SP Mpro-x0678_best chunk 2/9 ===
+[gdock] $ /nas/longleaf/apps/schrodinger/2026-2/glide dock.in -OVERWRITE -HOST localhost:8 -NJOBS 8 -WAIT -LOCAL
+JobId: t0604-0-6b219a7b
+ExitStatus: finished
+[gdock] docking complete
+[gdock] all requested stages finished
+--- unit 43: receptor Mpro-x1093 chunk 7 ---
+[gdock] outdir     /work/users/k/k/kkoirala/impede-project/mpro/runs/simhits_core
+[gdock] receptors  5 (ensemble): ['Mpro-x0387', 'Mpro-x0397', 'Mpro-x0426', 'Mpro-x0678_best', 'Mpro-x1093']
+[gdock] precision  SP   cores 8   top-N 200
+[gdock] ===== stage: dock =====
+[gdock] === SP Mpro-x1093 chunk 8/9 ===
+[gdock] $ /nas/longleaf/apps/schrodinger/2026-2/glide dock.in -OVERWRITE -HOST localhost:8 -NJOBS 8 -WAIT -LOCAL
+JobId: t0604-0-6b219b3a
+ExitStatus: finished
+[gdock] docking complete
+[gdock] all requested stages finished
+task 13 completed 3 unit(s)

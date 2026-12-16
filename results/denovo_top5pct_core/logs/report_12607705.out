@@ -1,0 +1,43 @@
+[gdock] outdir     /work/users/k/k/kkoirala/impede-project/mpro/runs/denovo_top5pct_core
+[gdock] receptors  5 (ensemble): ['Mpro-x0387', 'Mpro-x0397', 'Mpro-x0426', 'Mpro-x0678_best', 'Mpro-x1093']
+[gdock] precision  SP   cores 8   top-N 200
+[gdock] ===== stage: collect =====
+[gdock] Mpro-x0387                       8827 scored ligands
+[gdock] Mpro-x0397                       8640 scored ligands
+[gdock] Mpro-x0426                       9353 scored ligands
+[gdock] Mpro-x0678_best                  8999 scored ligands
+[gdock] Mpro-x1093                       8956 scored ligands
+[gdock] ensemble: 9458 unique ligands over 5 conformer(s)
+[gdock] wrote /work/users/k/k/kkoirala/impede-project/mpro/runs/denovo_top5pct_core/results/scores.csv
+[gdock] poses Mpro-x0387: 245 top-N poses from 1 chunk(s) -> top_poses_Mpro-x0387_pv.maegz
+[gdock] poses Mpro-x0397: 232 top-N poses from 1 chunk(s) -> top_poses_Mpro-x0397_pv.maegz
+[gdock] poses Mpro-x0426: 259 top-N poses from 1 chunk(s) -> top_poses_Mpro-x0426_pv.maegz
+[gdock] poses Mpro-x0678_best: 240 top-N poses from 1 chunk(s) -> top_poses_Mpro-x0678_best_pv.maegz
+[gdock] poses Mpro-x1093: 253 top-N poses from 1 chunk(s) -> top_poses_Mpro-x1093_pv.maegz
+[gdock] wrote /work/users/k/k/kkoirala/impede-project/mpro/runs/denovo_top5pct_core/results/poses/top_poses_all.sdf (259 poses, all conformers)
+[gdock] receptor PDB Mpro-x0387: 4654 atoms (2302 H) -> Mpro-x0387_apo.pdb
+[gdock] receptor PDB Mpro-x0397: 4654 atoms (2302 H) -> Mpro-x0397_apo.pdb
+[gdock] receptor PDB Mpro-x0426: 4654 atoms (2302 H) -> Mpro-x0426_apo.pdb
+[gdock] receptor PDB Mpro-x0678_best: 4654 atoms (2302 H) -> Mpro-x0678_best_apo.pdb
+[gdock] receptor PDB Mpro-x1093: 4654 atoms (2302 H) -> Mpro-x1093_apo.pdb
+[gdock] wrote manifest.json
+[gdock] collect complete - now run report.py for interactions and figures
+[gdock] all requested stages finished
+[report] 9,458 ligands, SP, 5 conformer(s), top 200
+[report] figures:
+  f1_score_distribution.png  + f1_score_distribution.csv
+  f2_conformers.png  + f2_conformers.csv
+[report] interaction fingerprint:
+  receptor Mpro-x0387: 4642 atoms, 2295 H
+  receptor Mpro-x0397: 4642 atoms, 2295 H
+  receptor Mpro-x0426: 4642 atoms, 2295 H
+  receptor Mpro-x0678_best: 4642 atoms, 2295 H
+  receptor Mpro-x1093: 4642 atoms, 2295 H
+  fingerprinted 200 poses -> 2024 contacts
+[report] figures:
+  f3_interaction_frequency.png  + f3_interaction_frequency.csv
+  f4_plif_heatmap.png  + f4_plif_heatmap.csv
+[report] properties from 10,000 library SMILES
+  f5_property_drift.png  + f5_property_drift.csv
+  f6_efficiency.png  + f6_efficiency.csv
+[report] done -> /work/users/k/k/kkoirala/impede-project/mpro/runs/denovo_top5pct_core/results/figures

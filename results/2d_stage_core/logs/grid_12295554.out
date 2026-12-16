@@ -1,0 +1,206 @@
+[gdock] outdir     /work/users/k/k/kkoirala/impede-project/mpro/runs/2d_stage_sp_core
+[gdock] receptors  5 (ensemble): ['Mpro-x0387', 'Mpro-x0397', 'Mpro-x0426', 'Mpro-x0678_best', 'Mpro-x1093']
+[gdock] precision  SP   cores 1   top-N 200
+[gdock] ===== stage: grid =====
+[gdock] $ /nas/longleaf/apps/schrodinger/2026-2/glide grid_Mpro-x0387.in -OVERWRITE -NOJOBID -WAIT
+Glide version 111124 (mmshare version 74124)
+mmshare         7879800e68
+glide-src       651ac5a13e
+psp-src         6f48023899
+macromodel-src  2ef174ddc7
+epik-src        eb2f04bfa5
+
+Copyright (c) Schrodinger, LLC.
+All Rights Reserved.
+
+Running the optimized Glide.
+
+== Input settings ==
+
+FORCEFIELD   OPLS_2005
+GRID_CENTER   7.47, -0.41, 21.93
+GRIDFILE   grid_Mpro-x0387.zip
+INNERBOX   10, 10, 10
+OUTERBOX   20.0, 20.0, 20.0
+RECEP_FILE   /work/users/k/k/kkoirala/impede-project/mpro/runs/2d_stage_sp_core/receptors/Mpro-x0387_apo.maegz
+
+Receptor atoms: 4654
+Sites: 125
+Rough grid cells: (20, 20, 20)
+Fine grid cells: (56, 56, 56)
+Adaptive grid points: 92289
+Force field: OPLS_2005
+Partial charges: from force field
+Charge/vdW scaling: from RECEP_VSCALE / RECEP_CCUT
+Movable atoms: 0
+Excluded volumes: 0
+Peptide mode: false
+Constraints: 0
+
+
+Exiting Glide
+Date: Monday, December 07 2026, at 10:59:54 PM -0500
+CPU time (s): 18.0 user, 0.3 sys, 19.0 real
+Total elapsed time = 19 seconds (19 seconds)
+[gdock] $ /nas/longleaf/apps/schrodinger/2026-2/glide grid_Mpro-x0397.in -OVERWRITE -NOJOBID -WAIT
+Glide version 111124 (mmshare version 74124)
+mmshare         7879800e68
+glide-src       651ac5a13e
+psp-src         6f48023899
+macromodel-src  2ef174ddc7
+epik-src        eb2f04bfa5
+
+Copyright (c) Schrodinger, LLC.
+All Rights Reserved.
+
+Running the optimized Glide.
+
+== Input settings ==
+
+FORCEFIELD   OPLS_2005
+GRID_CENTER   7.47, -0.41, 21.93
+GRIDFILE   grid_Mpro-x0397.zip
+INNERBOX   10, 10, 10
+OUTERBOX   20.0, 20.0, 20.0
+RECEP_FILE   /work/users/k/k/kkoirala/impede-project/mpro/runs/2d_stage_sp_core/receptors/Mpro-x0397_apo.maegz
+
+Receptor atoms: 4654
+Sites: 125
+Rough grid cells: (20, 20, 20)
+Fine grid cells: (56, 56, 56)
+Adaptive grid points: 92766
+Force field: OPLS_2005
+Partial charges: from force field
+Charge/vdW scaling: from RECEP_VSCALE / RECEP_CCUT
+Movable atoms: 0
+Excluded volumes: 0
+Peptide mode: false
+Constraints: 0
+
+
+Exiting Glide
+Date: Monday, December 07 2026, at 11:00:23 PM -0500
+CPU time (s): 17.8 user, 0.3 sys, 18.6 real
+Total elapsed time = 19 seconds (19 seconds)
+[gdock] $ /nas/longleaf/apps/schrodinger/2026-2/glide grid_Mpro-x0426.in -OVERWRITE -NOJOBID -WAIT
+Glide version 111124 (mmshare version 74124)
+mmshare         7879800e68
+glide-src       651ac5a13e
+psp-src         6f48023899
+macromodel-src  2ef174ddc7
+epik-src        eb2f04bfa5
+
+Copyright (c) Schrodinger, LLC.
+All Rights Reserved.
+
+Running the optimized Glide.
+
+== Input settings ==
+
+FORCEFIELD   OPLS_2005
+GRID_CENTER   7.47, -0.41, 21.93
+GRIDFILE   grid_Mpro-x0426.zip
+INNERBOX   10, 10, 10
+OUTERBOX   20.0, 20.0, 20.0
+RECEP_FILE   /work/users/k/k/kkoirala/impede-project/mpro/runs/2d_stage_sp_core/receptors/Mpro-x0426_apo.maegz
+
+Receptor atoms: 4654
+Sites: 125
+Rough grid cells: (20, 20, 20)
+Fine grid cells: (56, 56, 56)
+Adaptive grid points: 93047
+Force field: OPLS_2005
+Partial charges: from force field
+Charge/vdW scaling: from RECEP_VSCALE / RECEP_CCUT
+Movable atoms: 0
+Excluded volumes: 0
+Peptide mode: false
+Constraints: 0
+
+
+Exiting Glide
+Date: Monday, December 07 2026, at 11:00:49 PM -0500
+CPU time (s): 16.7 user, 0.3 sys, 17.6 real
+Total elapsed time = 18 seconds (18 seconds)
+[gdock] $ /nas/longleaf/apps/schrodinger/2026-2/glide grid_Mpro-x0678_best.in -OVERWRITE -NOJOBID -WAIT
+Glide version 111124 (mmshare version 74124)
+mmshare         7879800e68
+glide-src       651ac5a13e
+psp-src         6f48023899
+macromodel-src  2ef174ddc7
+epik-src        eb2f04bfa5
+
+Copyright (c) Schrodinger, LLC.
+All Rights Reserved.
+
+Running the optimized Glide.
+
+== Input settings ==
+
+FORCEFIELD   OPLS_2005
+GRID_CENTER   7.47, -0.41, 21.93
+GRIDFILE   grid_Mpro-x0678_best.zip
+INNERBOX   10, 10, 10
+OUTERBOX   20.0, 20.0, 20.0
+RECEP_FILE   /work/users/k/k/kkoirala/impede-project/mpro/runs/2d_stage_sp_core/receptors/Mpro-x0678_best_apo.maegz
+
+Receptor atoms: 4654
+Sites: 125
+Rough grid cells: (20, 20, 20)
+Fine grid cells: (56, 56, 56)
+Adaptive grid points: 92785
+Force field: OPLS_2005
+Partial charges: from force field
+Charge/vdW scaling: from RECEP_VSCALE / RECEP_CCUT
+Movable atoms: 0
+Excluded volumes: 0
+Peptide mode: false
+Constraints: 0
+
+
+Exiting Glide
+Date: Monday, December 07 2026, at 11:01:11 PM -0500
+CPU time (s): 15.0 user, 0.2 sys, 15.7 real
+Total elapsed time = 16 seconds (16 seconds)
+[gdock] $ /nas/longleaf/apps/schrodinger/2026-2/glide grid_Mpro-x1093.in -OVERWRITE -NOJOBID -WAIT
+Glide version 111124 (mmshare version 74124)
+mmshare         7879800e68
+glide-src       651ac5a13e
+psp-src         6f48023899
+macromodel-src  2ef174ddc7
+epik-src        eb2f04bfa5
+
+Copyright (c) Schrodinger, LLC.
+All Rights Reserved.
+
+Running the optimized Glide.
+
+== Input settings ==
+
+FORCEFIELD   OPLS_2005
+GRID_CENTER   7.47, -0.41, 21.93
+GRIDFILE   grid_Mpro-x1093.zip
+INNERBOX   10, 10, 10
+OUTERBOX   20.0, 20.0, 20.0
+RECEP_FILE   /work/users/k/k/kkoirala/impede-project/mpro/runs/2d_stage_sp_core/receptors/Mpro-x1093_apo.maegz
+
+Receptor atoms: 4654
+Sites: 125
+Rough grid cells: (20, 20, 20)
+Fine grid cells: (56, 56, 56)
+Adaptive grid points: 91687
+Force field: OPLS_2005
+Partial charges: from force field
+Charge/vdW scaling: from RECEP_VSCALE / RECEP_CCUT
+Movable atoms: 0
+Excluded volumes: 0
+Peptide mode: false
+Constraints: 0
+
+
+Exiting Glide
+Date: Monday, December 07 2026, at 11:01:35 PM -0500
+CPU time (s): 14.9 user, 0.2 sys, 15.8 real
+Total elapsed time = 16 seconds (16 seconds)
+[gdock] grids complete
+[gdock] all requested stages finished

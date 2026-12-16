@@ -1,0 +1,13 @@
+task 9 of array 25; 25 (receptor,chunk) units
+--- unit 9: receptor Mpro-x0397 chunk 4 ---
+[gdock] outdir     /work/users/k/k/kkoirala/impede-project/mpro/runs/2d_stage_sp_core
+[gdock] receptors  5 (ensemble): ['Mpro-x0387', 'Mpro-x0397', 'Mpro-x0426', 'Mpro-x0678_best', 'Mpro-x1093']
+[gdock] precision  SP   cores 8   top-N 200
+[gdock] ===== stage: dock =====
+[gdock] === SP Mpro-x0397 chunk 5/5 ===
+[gdock] $ /nas/longleaf/apps/schrodinger/2026-2/glide dock.in -OVERWRITE -HOST localhost:8 -NJOBS 8 -WAIT -LOCAL
+JobId: c151601-0-6b178952
+ExitStatus: finished
+[gdock] docking complete
+[gdock] all requested stages finished
+task 9 completed 1 unit(s)

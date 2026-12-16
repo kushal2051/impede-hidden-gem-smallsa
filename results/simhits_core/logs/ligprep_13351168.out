@@ -1,0 +1,15 @@
+[gdock] outdir     /work/users/k/k/kkoirala/impede-project/mpro/runs/simhits_core
+[gdock] receptors  5 (ensemble): ['Mpro-x0387', 'Mpro-x0397', 'Mpro-x0426', 'Mpro-x0678_best', 'Mpro-x1093']
+[gdock] precision  SP   cores 20   top-N 200
+[gdock] ===== stage: ligprep =====
+[gdock] staged 3000 SMILES (0 had no title and were numbered)
+[gdock] $ /nas/longleaf/apps/schrodinger/2026-2/ligprep -ismi /work/users/k/k/kkoirala/impede-project/mpro/runs/simhits_core/ligands/input.smi -omae /work/users/k/k/kkoirala/impede-project/mpro/runs/simhits_core/ligands/library.maegz -epik -ph 7.4 -pht 2.0 -i 0 -s 4 -g -bff 16 -HOST localhost:20 -NJOBS 20 -WAIT -LOCAL
+JobId: g1807trop02-0-6b2197fc
+[gdock] ligprep complete
+[gdock] all requested stages finished
+[gdock] outdir     /work/users/k/k/kkoirala/impede-project/mpro/runs/simhits_core
+[gdock] receptors  5 (ensemble): ['Mpro-x0387', 'Mpro-x0397', 'Mpro-x0426', 'Mpro-x0678_best', 'Mpro-x1093']
+[gdock] precision  SP   cores 20   top-N 200
+[gdock] ===== stage: split =====
+[gdock] split 4105 prepared structures into 9 chunk(s) of <= 500
+[gdock] all requested stages finished
