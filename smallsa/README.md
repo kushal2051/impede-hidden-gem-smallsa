@@ -16,6 +16,7 @@ carbonyl-N-3-pyridyl anchor (`pharmacophore.json`) before it is collected and re
 
 Setup: the SmallSA server is external. Set `SMALLSA_URL` to its batch endpoint (e.g. `https://<host>:8000/api/search/batch`)
 and `PY` to a Python with RDKit + requests if `python3` lacks them. The server caps hits at 96 per query.
+Defaults point at this repo (`../results/denovo_top5pct_core`, `../data/similarity_search/`). `make_docking_figures.py` needs `module load schrodinger/2026-2` (it reads `$SCHRODINGER`).
 Run from this folder, with a result dir containing `top_ligands.csv` and `denovo_top200.csv`.
 
 Figures f6/f7 for the collected set (run from the folder holding the CSVs):

@@ -4,12 +4,12 @@
 # Usage: ./run.sh [target] [prefix] [result_dir]
 #   target      unique compounds wanted                (default 1600)
 #   prefix      output name -> <dir>/<prefix>_collected.csv / _rejected.csv / _summary.json  (default final)
-#   result_dir  folder with top_ligands.csv + denovo_top200.csv  (default constrainted-5pct-denovo-result)
+#   result_dir  folder with top_ligands.csv + denovo_top200.csv  (default ../results/denovo_top5pct_core)
 # If deeper search tops out (server caps 96 hits/query), collected compounds are used as new queries.
 # Needs Tailscale (the SmallSA server is on the SmallSA host (set SMALLSA_URL)). Server limit is 96 hits per query.
 set -euo pipefail
 cd "$(dirname "$0")"
-TARGET="${1:-1600}"; PREFIX="${2:-final}"; DIR="${3:-constrainted-5pct-denovo-result}"
+TARGET="${1:-1600}"; PREFIX="${2:-final}"; DIR="${3:-../results/denovo_top5pct_core}"
 case "$TARGET" in (*[!0-9]*|"") echo "usage: ./run.sh [target] [prefix] [result_dir]  (target is a number)"; exit 1;; esac
 PY="${PY:-python3}"      # python with RDKit + requests (override with PY=...)
 

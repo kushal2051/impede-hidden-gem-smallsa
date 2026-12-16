@@ -1,8 +1,8 @@
 """Docking figures f1-f5 for the top-N docked ligands.
 
 Usage:
-  python make_docking_figures.py [--poses poses] [--collected constrainted-5pct-denovo-result/run3000_collected.csv]
-                                 [--out constrainted-5pct-denovo-result/figures] [--prefix run3000] [--heatmap-n 50]
+  python make_docking_figures.py [--poses poses] [--collected ../data/similarity_search/run3000_collected.csv]
+                                 [--out ../figures_out/smallsa] [--prefix run3000] [--heatmap-n 50]
 
 Inputs
   poses/top_poses_<conformer>_pv.maegz   Maestro pose-viewer files: entry 1 = receptor, the rest = ligand poses
@@ -29,7 +29,10 @@ from rdkit.Chem import Descriptors, Crippen, rdMolDescriptors
 
 warnings.filterwarnings("ignore")
 RDLogger.DisableLog("rdApp.*")
-SCH = "/opt/schrodinger/suites2024-4/utilities/structconvert"
+import os
+SCH = os.path.join(os.environ.get("SCHRODINGER", ""), "utilities", "structconvert")   # module load schrodinger first
+if not os.environ.get("SCHRODINGER"):
+    sys.exit("SCHRODINGER is not set: module load schrodinger/2026-2")
 CONFS = ["Mpro-x0387", "Mpro-x0397", "Mpro-x0426", "Mpro-x0678_best", "Mpro-x1093"]
 BLUE, ORANGE, GREEN, PINK, YELLOW, GREY = "#2a7de1", "#f37330", "#00b894", "#ef7fb0", "#f4a700", "#666666"
 CAT = {"hbond": ["HBDonor", "HBAcceptor"], "hydrophobic": ["Hydrophobic"],
@@ -40,8 +43,8 @@ INT2CAT = {i: c for c, l in CAT.items() for i in l}
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--poses", default="poses")
-ap.add_argument("--collected", default="constrainted-5pct-denovo-result/run3000_collected.csv")
-ap.add_argument("--out", default="constrainted-5pct-denovo-result/figures")
+ap.add_argument("--collected", default="../data/similarity_search/run3000_collected.csv")
+ap.add_argument("--out", default="../figures_out/smallsa")
 ap.add_argument("--prefix", default="run3000")
 ap.add_argument("--heatmap-n", type=int, default=50)
 a = ap.parse_args()
