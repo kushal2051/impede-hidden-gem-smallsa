@@ -715,14 +715,14 @@ def filter_and_generate(smiles: List,
     logger.info(f"length labels: {len(labels)}")
 
     # bias set = the best score_quantile of the docking scores (lower score is better)
-      uniq = np.unique(labels)
-      score_thresh = np.quantile(labels, score_quantile)
-      logger.info(f"scores: {len(uniq)} distinct values, "
-                  f"{labels.min():.3f}..{labels.max():.3f}; lower is better, "
-                  f"bias set = score <= {score_thresh:.4f} (quantile {score_quantile})")
-      y = (labels <= score_thresh).astype(np.int8)
-  
-      # train filter model if required
+    uniq = np.unique(labels)
+    score_thresh = np.quantile(labels, score_quantile)
+    logger.info(f"scores: {len(uniq)} distinct values, "
+                f"{labels.min():.3f}..{labels.max():.3f}; lower is better, "
+                f"bias set = score <= {score_thresh:.4f} (quantile {score_quantile})")
+    y = (labels <= score_thresh).astype(np.int8)
+
+    # train filter model if required
     if do_filter:
         if clf_model_path is None:
             logger.info("starting fps")
