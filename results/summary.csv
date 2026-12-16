@@ -1,0 +1,9 @@
+,value
+run,2d_stage_sp
+n_docked,87738
+n_library,87738
+top1pct_n,881
+top1pct_threshold,-7.959
+top1pct_score_median,-8.104
+top1pct_zmin_median,-3.045864179739365
+docked_zmin_median,-0.9572920565903098

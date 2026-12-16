@@ -1,0 +1,27 @@
+{
+  "precision": "SP",
+  "ligand_source": "/work/users/k/k/kkoirala/impede-project/mpro/2d_stage_clean.smi",
+  "staged_smiles": "/work/users/k/k/kkoirala/impede-project/mpro/runs/2d_stage_sp_core/ligands/input.smi",
+  "n_chunks": 5,
+  "n_prepared_structures": 122545,
+  "conformers": [
+    "Mpro-x0387",
+    "Mpro-x0397",
+    "Mpro-x0426",
+    "Mpro-x0678_best",
+    "Mpro-x1093"
+  ],
+  "n_ligands_scored": 75999,
+  "top_n": 200,
+  "center": [
+    7.47,
+    -0.41,
+    21.93
+  ],
+  "inner_box": 10.0,
+  "outer_box": 20.0,
+  "scores_csv": "scores.csv",
+  "top_csv": "top_ligands.csv",
+  "poses_sdf": "poses/top_poses_all.sdf",
+  "receptor_pdb_dir": "receptors_pdb"
+}

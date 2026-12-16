@@ -1,0 +1,2 @@
+python: /nas/longleaf/home/kkoirala/miniforge3/envs/torch_mm/bin/python
+torch 2.4.1 cuda True NVIDIA L40S

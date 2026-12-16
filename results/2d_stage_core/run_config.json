@@ -1,0 +1,33 @@
+{
+  "align_tol": 1.0,
+  "center": [
+    7.47,
+    -0.41,
+    21.93
+  ],
+  "center_spread": 8.99,
+  "chunk_size": 25000,
+  "core_rmsd": 0.5,
+  "core_smarts": "O=*~*~a1aa[$([c;H1]),$([n;X2]),$([n+;H1])][$([n;X2]),$([n+;H1])][$([c;H1]),$([n;X2]),$([n+;H1])]1",
+  "cores": 5,
+  "inner": 10.0,
+  "keep_waters": false,
+  "lig_vscale": 0.8,
+  "ligands": "/work/users/k/k/kkoirala/impede-project/mpro/2d_stage_clean.smi",
+  "no_align": false,
+  "outdir": "/work/users/k/k/kkoirala/impede-project/mpro/runs/2d_stage_sp_core",
+  "outer": 20.0,
+  "ph": "7.4",
+  "poses_per_lig": 1,
+  "precision": "SP",
+  "receptors": [
+    "/work/users/k/k/kkoirala/impede-project/mpro/Mpro-x0387.pdb",
+    "/work/users/k/k/kkoirala/impede-project/mpro/Mpro-x0397.pdb",
+    "/work/users/k/k/kkoirala/impede-project/mpro/Mpro-x0426.pdb",
+    "/work/users/k/k/kkoirala/impede-project/mpro/Mpro-x0678_best.pdb",
+    "/work/users/k/k/kkoirala/impede-project/mpro/Mpro-x1093.pdb"
+  ],
+  "ref_ligand": "/work/users/k/k/kkoirala/impede-project/mpro/runs/2d_stage_sp_core/ref/x0678_best_LIG.mae",
+  "stereo": 4,
+  "top_n": 200
+}
