@@ -44,6 +44,8 @@ ap.add_argument("--batch", type=int, default=100)
 ap.add_argument("--seed", default="")
 ap.add_argument("--max-sim", type=float, default=0.95, help="drop hits more similar than this to their query")
 ap.add_argument("--offline", action="store_true")
+ap.add_argument("--prefer-prefix", default="",
+                help="when several IDs share one structure, keep the ID starting with this (e.g. Z for Enamine)")
 ap.add_argument("--expand", action="store_true",
                 help="if deeper search runs out (server caps n at 96), use collected compounds as new queries")
 ap.add_argument("--expand-queries", type=int, default=100, help="collected compounds used as queries per expansion round")
@@ -125,6 +127,7 @@ for q in queries:
     if m is not None:
         qkeys[key(m)] = q.get("id") or q.get("query_id")
 seen_ident, seen_key = set(), {}
+kept_row = {}   # structure key -> its row in `collected` (for --prefer-prefix)
 collected, rejected = [], []
 rounds = []
 OUTCOLS = ["query_id", "rank", "similarity", "identifier", "smiles", "round", "reason", "root_query", "source"]
@@ -154,6 +157,10 @@ def ingest(rows, rnd, source="direct"):
                 reason = "is_query"
             elif k in seen_key:
                 reason = "duplicate"
+                kept = kept_row.get(k)
+                if a.prefer_prefix and kept is not None and not kept["identifier"].startswith(a.prefer_prefix) \
+                        and ident.startswith(a.prefer_prefix):
+                    kept["identifier"], kept["smiles"] = ident, r["smiles"]   # same structure: use the preferred ID
             elif float(r["similarity"]) > a.max_sim:
                 reason = "near_copy_of_query"
             else:
@@ -164,6 +171,7 @@ def ingest(rows, rnd, source="direct"):
             stats[reason.split(":")[0]] += 1
         else:
             collected.append({**base, "reason": ""})
+            kept_row[key(m)] = collected[-1]
             stats["collected"] += 1
     return stats
 

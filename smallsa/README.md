@@ -25,3 +25,6 @@ Figures f6/f7 for the collected set (run from the folder holding the CSVs):
 python3 make_similarity_figure.py run3000_collected.csv figures/run3000_f6_hit_similarity --n-queries 200
 python3 make_hits_structures_figure.py --hits-file run3000_collected.csv --queries-file top_ligands_smiles.csv --out figures/run3000_f7_query_vs_hits
 ```
+
+Other library / ID preference: `collect_hits.py --library combined_instock --prefer-prefix Z` searches the 12M in-stock set
+(`GET /api/libraries` lists the names) and, when several IDs share one structure, keeps the Enamine `Z*` ID.
