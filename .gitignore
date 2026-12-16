@@ -1,7 +1,8 @@
 __pycache__/
 *.pyc
 runs/
-logs/
+logs/*
+!logs/.gitkeep
 *.maegz
 *.pt
 *.joblib
