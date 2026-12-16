@@ -11,7 +11,16 @@ carbonyl-N-3-pyridyl anchor (`pharmacophore.json`) before it is collected and re
 | `pharmacophore.json` | The only filter: SMARTS `O=*~*~a1aa[aD2][nD2][aD2]1` (the docking anchor). |
 | `run.sh` | Wrapper: `./run.sh [target] [prefix] [result_dir]` runs the two scripts above. |
 | `make_docking_figures.py` | Figures f1–f5 for the re-docked analogs (scores, per-receptor conformers, ProLIF interactions, property drift). Needs Schrodinger `structconvert`. |
+| `make_similarity_figure.py` | f6: query-vs-hit similarity (all hits, closest hit per query, by rank) from `<prefix>_collected.csv`. |
+| `make_hits_structures_figure.py` | f7: each query next to its nearest collected hits (structures). Needs RDKit + matplotlib. |
 
 Setup: the SmallSA server is external. Set `SMALLSA_URL` to its batch endpoint (e.g. `https://<host>:8000/api/search/batch`)
 and `PY` to a Python with RDKit + requests if `python3` lacks them. The server caps hits at 96 per query.
 Run from this folder, with a result dir containing `top_ligands.csv` and `denovo_top200.csv`.
+
+Figures f6/f7 for the collected set (run from the folder holding the CSVs):
+
+```bash
+python3 make_similarity_figure.py run3000_collected.csv figures/run3000_f6_hit_similarity --n-queries 200
+python3 make_hits_structures_figure.py --hits-file run3000_collected.csv --queries-file top_ligands_smiles.csv --out figures/run3000_f7_query_vs_hits
+```
