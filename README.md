@@ -32,7 +32,7 @@ Glide SP, Epik pH 7.4, <= 4 stereoisomers, box inner 10 / outer 20 A at (7.47, -
 
 * Schrodinger with a license (LigPrep, Glide, PrepWizard). `module load schrodinger/2026-2` was used.
 * Python env with rdkit/pandas/matplotlib (`GDOCK_PYENV`), and one with torch + sklearn for `generate.py` (`environment.yaml`).
-* `data/models/pretrained_chembl.pt` (68 MB) from the HIDDEN-GEM repo, `scripts/models/`. Not committed.
+* HIDDEN-GEM's `pretrained_chembl.pt` (68 MB): `git clone https://github.com/molecularmodelinglab/HIDDEN-GEM`, then set `HIDDEN_GEM_DIR` (or `HG_MODEL`) in `steps/env.sh`. Not committed here.
 * The SmallSA service/index for the similarity search (step 4 below); it is not scripted here.
 
 ## Steps
@@ -58,6 +58,7 @@ Each run reuses the same grids settings; the shipped `results/*/run_config.json`
 
 ## Known gaps
 
-* `analysis/` scripts read the original directory layout via `MPRO_ROOT`; they have not been re-run from this repo.
-* `steps/01_prepare_core_run.sh` and `02_generate_denovo.slurm` are new wrappers and have **not been run end to end**; the logic is
-  what the original jobs did, but test on a small ligand file first.
+* `analysis/` scripts were each run once from this repo, against the shipped `results/`; see `analysis/README.md`.
+* `steps/01_prepare_core_run.sh` was run on a 50-ligand file: it writes the job chain and a `run_config.json` matching the original runs'
+  (core SMARTS, RMSD 0.5, vscale 0.8, same box and centre). The Slurm stages themselves (prep, LigPrep, Glide) and `02_generate_denovo.slurm`
+  have **not** been run from this repo; try a small ligand file first.
