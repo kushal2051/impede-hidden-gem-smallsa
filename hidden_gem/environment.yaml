@@ -296,4 +296,3 @@ dependencies:
       - webcolors==24.11.1
       - webencodings==0.5.1
       - websocket-client==1.9.0
-prefix: /nas/longleaf/home/kkoirala/miniforge3/envs/env_hidden_gem
