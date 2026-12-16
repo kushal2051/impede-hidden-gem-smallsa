@@ -2,8 +2,10 @@
 # Trim the raw HIDDEN-GEM hits to the LAST 10,000 unique hits and give them IDs DN5-000001..DN5-010000.
 #   steps/02b_trim_denovo_hits.sh RAW_HITS.smi OUT.smi [ID_PREFIX=DN5] [N=10000]
 # Original: RAW = mpro-denovo-top5pct_denovo_hits.smi -> data/denovo/denovo_top5pct_10k.smi
-# Why the tail: the 5% generation job asked for --tot_hits 15000 by mistake and was cancelled on purpose at
-# 10,984 unique hits; the latest hits come from the most fine-tuned epochs, so the last 10,000 were kept.
+# Why 10,000: the 5% generation job asked for --tot_hits 15000 by mistake and was cancelled on purpose at
+# 10,984 unique hits; 10k was wanted. Taking the tail is just a fixed cut. generate.py fine-tunes ONCE before
+# its sampling loop, so every batch comes from the same model: the first 984 hits are not worse than the rest,
+# and keeping the head instead would be equally valid. Kept as the tail so the shipped file is reproduced exactly.
 # The raw file has no trailing newline: `awk 'NF'` is used instead of wc -l. Login-node safe (text only).
 set -euo pipefail
 SRC=$1; OUT=$2; PFX=${3:-DN5}; N=${4:-10000}

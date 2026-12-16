@@ -48,7 +48,7 @@ jobs: the prepare script **writes** the chain and prints it; you submit it.
    Generation is stochastic, so expect the same size and scores, not the same molecules; `data/denovo/` holds the originals.
    The 5% job was cancelled on purpose at 10,984 unique hits (`--tot_hits 15000` was a mistake; 10k was wanted).
    Then trim: `steps/02b_trim_denovo_hits.sh RAW_hits.smi data/denovo/denovo_top5pct_10k.smi` keeps the **last** 10,000 hits
-   (latest epochs, most fine-tuned) and adds IDs `DN5-000001..010000`. Verified: reproduces the shipped file byte for byte.
+   (a fixed cut, not a quality filter: generate.py fine-tunes once, then samples from that one frozen model) and adds IDs `DN5-000001..010000`. Verified: reproduces the shipped file byte for byte.
 3. **Dock the de novo set**: `steps/01_prepare_core_run.sh denovo_top5pct_core data/denovo/denovo_top5pct_10k.smi 5000`.
    Result: 9,458 scored (`results/denovo_top5pct_core`).
 4. **Similarity search** around the top de novo hits with SmallSA (external). Inputs and outputs are in
